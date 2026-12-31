@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>부숙부숙 관심 등록</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{--bg:#F7F3EA;--card:#fff;--g:#2B7046;--deep:#1D4A2E;--mint:#E7F0E8;--lg:#CFE3D5;--text:#2A2F2B;--sub:#6B726C;--line:#E6E0D3;--warm:#C2673F;--warmL:#F6E4DA}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:560px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  header img{width:40px;height:auto}
+  header .t{font-size:13px;font-weight:700;color:var(--g)}
+  h1{font-size:24px;line-height:1.35;margin:0 0 8px;color:var(--deep)}
+  .lead{color:var(--sub);font-size:15px;margin:0 0 22px}
+  .card{background:var(--card);border-radius:18px;padding:22px 20px;margin-bottom:16px}
+  .card h2{font-size:15px;color:var(--g);margin:0 0 14px}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  ol.steps li{counter-increment:s;position:relative;padding:0 0 14px 40px}
+  ol.steps li:last-child{padding-bottom:0}
+  ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--g);color:#fff;font-weight:700;font-size:13px;display:flex;align-items:center;justify-content:center}
+  ol.steps b{display:block;color:var(--deep);font-size:15px}
+  ol.steps span{color:var(--sub);font-size:14px}
+  .q{display:block;font-weight:700;font-size:15px;color:var(--deep);margin:0 0 6px}
+  .req{color:var(--warm);margin-left:2px}
+  .hint{font-size:13px;color:var(--sub);margin:-2px 0 8px}
+  .field{margin-bottom:20px}
+  .field:last-child{margin-bottom:0}
+  input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--text);outline:none;transition:border-color .15s}
+  input[type=text]:focus,textarea:focus{border-color:var(--g)}
+  textarea{min-height:88px;resize:vertical}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip span{display:inline-block;padding:9px 14px;border-radius:999px;background:var(--mint);color:var(--deep);font-weight:600;font-size:14px;cursor:pointer;border:1.5px solid transparent;user-select:none}
+  .chip input:checked+span{background:var(--g);color:#fff}
+  .chip input:focus-visible+span{border-color:var(--deep)}
+  .consent{background:var(--mint);border-radius:12px;padding:14px;font-size:13.5px;color:var(--text)}
+  .consent table{border-collapse:collapse;width:100%;margin:6px 0 12px}
+  .consent td{padding:4px 0;vertical-align:top}
+  .consent td:first-child{width:76px;color:var(--sub);font-weight:600}
+  .agree{display:flex;gap:10px;align-items:center;font-weight:700;color:var(--deep);cursor:pointer}
+  .agree input{width:20px;height:20px;accent-color:var(--g)}
+  button{width:100%;border:0;border-radius:14px;background:var(--g);color:#fff;font:inherit;font-size:17px;font-weight:700;padding:16px;cursor:pointer}
+  button:disabled{opacity:.55;cursor:default}
+  .err{color:var(--warm);font-size:14px;margin:10px 0 0;min-height:1em}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .done{text-align:center;padding:40px 20px}
+  .done .ic{width:64px;height:64px;border-radius:50%;background:var(--g);color:#fff;font-size:32px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px}
+  .done h2{color:var(--deep);font-size:22px;margin:0 0 8px}
+  .done p{color:var(--sub);margin:0}
+  footer{text-align:center;font-size:12.5px;color:var(--sub);margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="">
+    <div class="t">TEAM BU-SOOK · 한국공학대학교 TU-VCC 창업동아리</div>
+  </header>
+
+  <div id="formView">
+    <h1>부숙부숙 관심 등록</h1>
+    <p class="lead">지원서가 아니에요. 관심만 가볍게 남겨 주시면, 남겨 주신 연락처로 먼저 연락드릴게요.</p>
+
+    <section class="card">
+      <h2>이후 진행 순서</h2>
+      <ol class="steps">
+        <li><b>관심 등록</b><span>지금 이 페이지에서 간단히 남겨 주세요.</span></li>
+        <li><b>연락 · 일정 조율</b><span>남겨 주신 연락처로 팀장이 직접 연락드려요.</span></li>
+        <li><b>사전 만남 · 사전 과제</b><span>팀과 프로젝트를 소개하고, 간단한 과제로 서로 맞춰 봐요.</span></li>
+        <li><b>함께하기</b><span>서로 잘 맞으면 활동 계약 후 함께해요. 아니어도 괜찮아요, 부담 없이 마무리해요.</span></li>
+      </ol>
+    </section>
+
+    <form id="f" class="card" novalidate>
+      <div class="field">
+        <label class="q" for="name">이름<span class="req">*</span></label>
+        <input type="text" id="name" name="name" autocomplete="name" maxlength="40" required>
+      </div>
+      <div class="field">
+        <label class="q" for="major">학과 · 학년<span class="req">*</span></label>
+        <input type="text" id="major" name="major" placeholder="예: 메카트로닉스공학부 2학년" maxlength="60" required>
+      </div>
+      <div class="field">
+        <label class="q" for="contact">연락처<span class="req">*</span></label>
+        <p class="hint">가장 연락받기 편한 것 하나면 돼요. 전화번호, 이메일, 카톡 ID 모두 괜찮아요.</p>
+        <input type="text" id="contact" name="contact" maxlength="80" required>
+      </div>
+      <div class="field">
+        <span class="q">관심 분야</span>
+        <p class="hint">여러 개 골라도 돼요.</p>
+        <div class="chips" id="interest">
+          <label class="chip"><input type="checkbox" value="하드웨어 시스템"><span>하드웨어 시스템</span></label>
+          <label class="chip"><input type="checkbox" value="임베디드 시스템"><span>임베디드 시스템</span></label>
+          <label class="chip"><input type="checkbox" value="데이터 수집 시스템"><span>데이터 수집 시스템</span></label>
+          <label class="chip"><input type="checkbox" value="사용자 조사"><span>사용자 조사</span></label>
+          <label class="chip"><input type="checkbox" value="아직 잘 모르겠음"><span>아직 잘 모르겠음</span></label>
+        </div>
+      </div>
+      <div class="field">
+        <label class="q" for="dates">사전 만남 편한 날짜 · 시간<span class="req">*</span></label>
+        <p class="hint">되는 날을 여러 개 적어 주시면 일정 잡기가 쉬워요.</p>
+        <textarea id="dates" name="dates" maxlength="300" placeholder="예: 1/20(화) 오후, 1/22(목) 저녁 7시 이후, 평일 오전은 어려워요" required></textarea>
+      </div>
+      <div class="field">
+        <label class="q" for="msg">하고 싶은 말 · 궁금한 점</label>
+        <textarea id="msg" name="msg" maxlength="600" placeholder="선택이에요."></textarea>
+      </div>
+      <div class="hp" aria-hidden="true"><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <div class="field">
+        <span class="q">개인정보 수집 · 이용 동의<span class="req">*</span></span>
+        <div class="consent">
+          <table>
+            <tr><td>수집 항목</td><td>이름, 학과 · 학년, 연락처, 가능한 날짜</td></tr>
+            <tr><td>이용 목적</td><td>사전 만남 일정 조율 및 모집 안내 연락</td></tr>
+            <tr><td>보유 기간</td><td>모집 종료 후 지체 없이 파기</td></tr>
+          </table>
+          동의하지 않을 수 있으며, 이 경우 관심 등록이 어려워요.
+          <label class="agree" style="margin-top:12px"><input type="checkbox" id="agree"> 위 내용에 동의합니다</label>
+        </div>
+      </div>
+      <button type="submit" id="btn">관심 등록하기</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+  </div>
+
+  <section id="doneView" class="card done" hidden>
+    <div class="ic">✓</div>
+    <h2>관심 등록 완료!</h2>
+    <p>남겨 주신 연락처로 팀장이 직접 연락드릴게요.<br>관심 가져 주셔서 고마워요.</p>
+  </section>
+
+  <footer>문의 · 팀장 강성주</footer>
+</div>
+
+<script>
+  // ▼ Apps Script 웹 앱 배포 후 받은 URL을 여기에 붙여 넣으세요 (설정방법.md 참고)
+  const ENDPOINT = "PASTE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+  const $ = (id) => document.getElementById(id);
+  const form = $("f"), btn = $("btn"), err = $("err");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    err.textContent = "";
+    const name = $("name").value.trim(), major = $("major").value.trim(),
+          contact = $("contact").value.trim(), dates = $("dates").value.trim(),
+          msg = $("msg").value.trim(), hp = $("website").value;
+    const interest = [...document.querySelectorAll("#interest input:checked")].map(i => i.value).join(", ");
+
+    if (!name || !major || !contact || !dates) { err.textContent = "* 표시된 항목을 모두 채워 주세요."; return; }
+    if (!$("agree").checked) { err.textContent = "개인정보 수집 · 이용에 동의해 주세요."; return; }
+    if (hp) { showDone(); return; }               // 스팸 봇 차단
+    if (ENDPOINT.startsWith("PASTE")) { err.textContent = "아직 접수 주소가 설정되지 않았어요."; return; }
+
+    btn.disabled = true; btn.textContent = "보내는 중…";
+    const body = new URLSearchParams({ name, major, contact, interest, dates, msg, agree: "Y" });
+    try {
+      await fetch(ENDPOINT, { method: "POST", mode: "no-cors", body });
+      showDone();
+    } catch (_) {
+      err.textContent = "전송에 실패했어요. 잠시 후 다시 시도해 주세요.";
+      btn.disabled = false; btn.textContent = "관심 등록하기";
+    }
+  });
+
+  function showDone() {
+    $("formView").hidden = true;
+    $("doneView").hidden = false;
+    window.scrollTo(0, 0);
+  }
+</script>
+</body>
+</html>
